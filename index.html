@@ -14,8 +14,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --up: #ef4444;
-      --down: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -95,7 +93,7 @@
       <div class="card"><div class="row"><span class="symbol">2330</span><span class="price">--</span></div></div>
     </div>
 
-    <div class="status" id="status">請確認 GAS 網址已填入且 Safari 已登入 Google 帳號。</div>
+    <div class="status" id="status">準備同步資料...</div>
   </div>
 
   <script>
@@ -145,10 +143,6 @@
     async function loadData() {
       const statusEl = document.getElementById("status");
       const updatedEl = document.getElementById("updatedAt");
-      if (!GAS_URL || GAS_URL.includes("https://script.google.com/macros/s/AKfycbzlFRNa2fuS-XuJ-lCqy076Q4bdIAXhtc5yEbH-Is862odzkZzy6r3UfsCV8mq5L36pcw/exec")) {
-        statusEl.textContent = "尚未填入 GAS_URL，請先修改 index.html 中的 https://script.google.com/macros/s/AKfycbzlFRNa2fuS-XuJ-lCqy076Q4bdIAXhtc5yEbH-Is862odzkZzy6r3UfsCV8mq5L36pcw/exec。";
-        return;
-      }
       statusEl.textContent = "正在同步 GAS 資料...";
       try {
         const res = await fetch(GAS_URL, { credentials: "include" });
@@ -157,7 +151,7 @@
         try {
           json = JSON.parse(text);
         } catch {
-          throw new Error("回傳非 JSON，請確認 GAS 權限與同一瀏覽器已登入 Google 帳號。");
+          throw new Error("回傳非 JSON，請確認 GAS 權限為「只有我自己」且 Safari 已登入該 Google 帳號。");
         }
         const rows = normalizeRows(json);
         renderCards(rows);
